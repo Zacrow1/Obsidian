@@ -1,9 +1,15 @@
 ---
-breadcrumbs: "[[Home]] > [[Áreas]] > [[Universidad]]"
+breadcrumbs: "[[Home]] > [[Universidad]]"
 tags: universidad/index
+cssclass: dashboard
 ---
 
-
+```button
+name 🏠 Volver al Inicio
+type link
+action [[HOME]]
+color blue
+```
 
 ```button
 name 🆕 Nueva Materia
@@ -13,115 +19,204 @@ params: "Template-Materia2", {{Nombre}}, {{Fecha}}
 color green
 ```
 
-# 🏛️ Universidad Índex 
+# 🏛️ Sistema Universitario Integral
 
-## 📈 Progreso Global
+## 📊 Panel de Control Global
+
+### 🎯 Progreso General por Año
 ```dataview
 TABLE WITHOUT ID
-  file.link AS Materia,
-  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Progreso,
-  estado.ultima_actividad AS "📅 Última Actividad"
+  choice(contains(tags, "#primer-año"), "📚 Primer Año", "🎓 Segundo Año") AS Año,
+  choice(estado.completado >= 90, "✅ Excelente", choice(estado.completado >= 70, "⏳ Bueno", choice(estado.completado >= 50, "🔄 Regular", "🛑 Necesita Atención"))) AS Estado,
+  round(estado.completado) + "%" AS "Progreso Total",
+  estado.ultima_actividad AS "Última Actividad"
 FROM "Universidad/Materias"
-WHERE contains(tags, "#materia")
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año") OR contains(tags, "#segundo-año")
+GROUP BY choice(contains(tags, "#primer-año"), "Primer Año", "Segundo Año")
 SORT estado.ultima_actividad DESC
+```
+
+### 📈 Actividad Reciente
+```dataview
+TABLE WITHOUT ID
+  file.link AS "Materia/Nota",
+  file.mtime AS "Modificado",
+  choice(contains(tags, "#primer-año"), "1er Año", choice(contains(tags, "#segundo-año"), "2do Año", "General")) AS "Categoría"
+FROM "Universidad/Materias"
+WHERE file.mtime >= date(today) - dur(7 days)
+SORT file.mtime DESC
+LIMIT 8
 ```
 
 ---
 
-## 🎯 Acceso Rápido
+## 🎯 Acceso Rápido a Recursos
+
 ```button
-name 📚 Glosario
+name 📚 Glosario General
 type link
-action [[Diccionario Glosario Index]]
+action [[Universidad/Recursos/Glosarios/Diccionario Glosario Index]]
 color blue
 ```
 
 ```button
-name 🧠 Técnicas Estudio
+name 🧠 Técnicas de Estudio
 type link
-action [[0.1 Tecnicas de estudio]]
+action [[Universidad/Recursos/Técnicas de Estudio/0.1 Tecnicas de estudio]]
 color purple
 ```
 
----
-
-## 📚 Plan de Estudios
-### Primer Año
-```dataview
-TABLE WITHOUT ID file.link AS Materia, estado.completado AS "%"
-FROM #primer-año 
-WHERE !contains(tags, "#template")
-SORT file.name ASC
+```button
+name 📊 Panel de Progreso
+type link
+action [[Universidad/Progreso]]
+color orange
 ```
 
-### Segundo Año
-```dataview
-TABLE WITHOUT ID file.link AS Materia, estado.completado AS "%"
-FROM #segundo-año 
-WHERE !contains(tags, "#template")
-SORT file.name ASC
+```button
+name 🛠️ Herramientas
+type link
+action [[Universidad/Recursos/Herramientas]]
+color green
 ```
 
 ---
-[[Diccionario Glosario Index]]
 
---- 
-[[0.1 Tecnicas de estudio]]
-[[0.2 Curso de admisión]]
-[[0.3 preuniversitario]]
+## 📚 Plan de Estudios Estructurado
+
+### 🎓 Primer Año - Fundamentos
+#### 📖 Módulo 1: Introducción a la Computación
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 1"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
+
+#### 📖 Módulo 2: Matemáticas y Bases de Datos
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 2"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
+
+#### 📖 Módulo 3: Sistemas y Comunicación
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 3"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
+
+#### 📖 Módulo 4: Programación Avanzada y Álgebra
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 4"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
+
+#### 📖 Módulo 5: Bases de Datos Avanzadas
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 5"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
+
+#### 📖 Módulo 6: Desarrollo de Software y Comunicación
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Primer Año/Modulo 6"
+WHERE contains(tags, "#materia") OR contains(tags, "#primer-año")
+SORT file.name ASC
+```
 
 ---
 
+### 🎓 Segundo Año - Especialización
+#### 📖 Módulo 1: Ingeniería de Software y Matemáticas
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Segundo Año/Modulo 1"
+WHERE contains(tags, "#materia") OR contains(tags, "#segundo-año")
+SORT file.name ASC
+```
 
-# Primer año
+#### 📖 Módulo 2: Redes y Desarrollo Avanzado
+```dataview
+TABLE WITHOUT ID
+  file.link AS Materia,
+  choice(estado.completado >= 90, "✅", choice(estado.completado >= 50, "⏳", "🛑")) AS Estado,
+  round(estado.completado) + "%" AS Progreso
+FROM "Universidad/Materias/Segundo Año/Modulo 2"
+WHERE contains(tags, "#materia") OR contains(tags, "#segundo-año")
+SORT file.name ASC
+```
 
-#### Modulo 1
+#### 📖 Módulos 3-6: Próximos Trimestres
+*Los módulos restantes se irán habilitando conforme avances en el plan de estudios*
 
-[[1.1 Logica]]
-[[1.2 Sistemas Operativos 0]]
-[[1.3 Programación 1]]
+---
 
-#### Modulo 2
+## 🎯 Metas y Objetivos
 
-[[1.4 Base de datos]]
-[[1.5 Matemáticas discretas]]
+### 📅 Objetivos a Corto Plazo (Este Mes)
+- [ ] Completar todas las lecturas pendientes del módulo actual
+- [ ] Actualizar los glosarios de las materias en progreso
+- [ ] Revisar y organizar apuntes de las últimas 2 semanas
 
-#### Modulo 3
+### 📈 Objetivos a Mediano Plazo (Este Trimestre)
+- [ ] Alcanzar 80% de progreso en todas las materias del módulo actual
+- [ ] Establecer conexiones entre materias relacionadas
+- [ ] Preparar material de repaso para evaluaciones
 
-[[1.6 Calculo 1]]
-[[1.7 Comunicación 1]]
-[[1.8 Sistemas operativos 1]]
+### 🏆 Objetivos a Largo Plazo (Este Año)
+- [ ] Completar satisfactoriamente todos los módulos del año
+- [ ] Desarrollar un sistema de estudio personalizado efectivo
+- [ ] Crear material de referencia para futuras revisiones
 
-[[Notas momentáneas]]
+---
 
-#### Modulo 4
+## 🔗 Enlaces de Referencia Rápida
 
-[[1.9 Algebra Lineal]]
-[[1.10 Sistemas operativos 2]] 
-[[1.11 Programación 2]]
+### 📚 Recursos Académicos
+- [[Universidad/Recursos/Técnicas de Estudio|Técnicas de Estudio]]
+- [[Universidad/Recursos/Glosarios|Glosarios por Materia]]
+- [[Universidad/Recursos/Curso de admision|Material de Admisión]]
 
-#### Modulo 5
+### 🛠️ Herramientas y Plantillas
+- [[Universidad/Plantillas/Z Templates|Plantillas de Notas]]
+- [[Universidad/Recursos/Herramientas/Excalidraw|Diagramas y Dibujos]]
+- [[Universidad/Recursos/Personal|Área Personal]]
 
-[[1.12 Base de datos 2]]
-[[1.13 Desarrollo de Software 2]]
+### 📊 Seguimiento y Análisis
+- [[Universidad/Progreso|Panel de Progreso Detallado]]
+- [[Notas momentáneas|Anotaciones Rápidas]]
+- [[Universidad Index|Volver a este índice]]
 
+---
 
-#### Modulo 6
-
-[[1.14 Historia de la Ingeniería de Software]]
-[[1.15 Comunicación 2]]
-
-
-# Segundo año
-#### Modulo 1
-
-[[2.1 Ingeniería de calidad de software 1]]
-[[2.2 Calculo 2]]
-[[2.3 Programación 3]]
-#### Modulo 2
-[[2.4 Redes de computadoras]]
-[[2.5 Desarrollo de Software 3]]
-#### Modulo 3
-#### Modulo 4
-#### Modulo 5
-#### Modulo 6
+*Última actualización: {{date:YYYY-MM-DD HH:mm}}*
